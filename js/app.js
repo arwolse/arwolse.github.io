@@ -384,7 +384,7 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
     deskEls.clear();
     if (!DESK.length) {
       box.style.height = "";
-      box.innerHTML = `<p class="desk-msg">${LETTERS.length ? "The desk is clear. Every letter is tucked away in the chest." : "The desk is bare. No letters yet."}</p>`;
+      box.innerHTML = `<p class="desk-msg">${LETTERS.length ? "Sorry, baby. No more letters! Read older letters in the chest." : "You read these fast... Please wait for more letters."}</p>`;
       return;
     }
     DESK.forEach((l, i) => {
@@ -656,7 +656,7 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
       : "The Chest";
     const list = $("#ledger-list");
     if (!CHEST.length) {
-      list.innerHTML = `<p class="ledger-empty">The chest is empty. Drag a letter from the desk into the chest to put it away; older letters are kept here once the desk grows crowded.</p>`;
+      list.innerHTML = `<p class="ledger-empty">You emptied the chest! Drag a letter into the chest to keep them safe.</p>`;
       return;
     }
     let html = "", year = null;
@@ -1013,7 +1013,7 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
       LETTERS = await loadLetters();
     } catch (e) {
       console.error(e);
-      $("#letters").innerHTML = `<p class="desk-msg">The letters could not be fetched. If you opened index.html straight from your files, start a small web server instead (see README.md).</p>`;
+      $("#letters").innerHTML = `<p class="desk-msg">The letters could not be fetched. Please seek Mielan for assistance.</p>`;
       return;
     }
     splitLetters();
