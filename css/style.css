@@ -630,10 +630,17 @@ button { font: inherit; color: inherit; }
   max-width: 1240px;
   margin: auto auto 0; /* at the bottom of the screen, even with few letters */
   padding-top: 24px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.chest-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .chest {
@@ -646,11 +653,6 @@ button { font: inherit; color: inherit; }
   background: none;
   cursor: pointer;
   color: #f0dcb0;
-}
-
-.chest {
-  grid-column: 3;
-  justify-self: end;
 }
 
 .chest svg { width: clamp(140px, 17vw, 210px); display: block; overflow: visible; }
@@ -801,22 +803,32 @@ body.dragging-letter .desk-letter:not(.dragging) { pointer-events: none; }
 .chest svg { transition: filter .25s; }
 .chest { transform-origin: 50% 90%; }
 
-.desk-middle {
-  grid-column: 2;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  text-align: center;
-}
-
+/* The hint: on a computer it floats above the chest while the pointer is over it
+   (or the chest has keyboard focus). On phones it sits under the chest until the
+   first letter goes in (see the (hover: none) block further down). */
 .desk-hint {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: min(34ch, 86vw);
   margin: 0;
-  max-width: 40ch;
   border-radius: 14px;
   padding: 8px 18px 9px;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
 }
+
+.chest-wrap:hover .desk-hint,
+.chest-wrap:focus-within .desk-hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+body.dragging-letter .desk-hint { opacity: 0; }
 
 .tidy {
   padding: 6px 14px;
@@ -867,9 +879,6 @@ body.dragging-letter .desk-letter:not(.dragging) { pointer-events: none; }
 .ledger-out:hover, .ledger-out:focus-visible { background: rgba(142, 29, 22, .1); outline: none; }
 
 @media (max-width: 600px) {
-  .desk-foot { grid-template-columns: 1fr auto; }
-  .desk-middle { grid-column: 1; }
-  .chest { grid-column: 2; }
   .desk-hint, .chest-label { font-size: .98rem; }
 
   .page { font-size: 17px; }
@@ -897,6 +906,16 @@ body.dragging-letter .desk-letter:not(.dragging) { pointer-events: none; }
 @media (hover: none) {
   .hint-pointer { display: none; }
   .hint-touch { display: inline; }
+
+  /* phones: hint under the chest, gone once a letter has been put in */
+  .desk-hint {
+    position: static;
+    order: 2;
+    margin-top: 8px;
+    opacity: 1;
+    transform: none;
+  }
+  body.hint-done .desk-hint { display: none; }
   .desk-letter .tag {
     top: calc(100% + 6px);
     max-width: 110%;
