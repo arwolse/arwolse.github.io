@@ -907,8 +907,11 @@ body.dragging-letter .desk-hint { opacity: 0; }
   .hint-pointer { display: none; }
   .hint-touch { display: inline; }
 
-  /* phones: hint under the chest, gone once a letter has been put in */
-  .desk-hint {
+  /* phones: hint under the chest, gone once a letter has been put in.
+     (Tapping the chest counts as hover on iPhone, so these must win over the hover style.) */
+  .desk-hint,
+  .chest-wrap:hover .desk-hint,
+  .chest-wrap:focus-within .desk-hint {
     position: static;
     order: 2;
     margin-top: 8px;
