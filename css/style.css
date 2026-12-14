@@ -2,12 +2,14 @@
    The Scrivener's Desk
    ============================================================ */
 
-/* Aquiline Two is served from /fonts (a local copy is used first if installed). EB Garamond comes from Google Fonts. */
+/* Aquiline Two is served from /fonts. EB Garamond comes from Google Fonts.
+   AquilineTwo-even.ttf is the original font with its line spacing evened out inside the file
+   (the original reserves ~2em above its letters), so script lines sit centred in every browser,
+   including iPhone Safari, which ignores the override lines below. */
 @font-face {
   font-family: "Aquiline Two";
-  src: local("AquilineTwo"), local("Aquiline Two"), url("../fonts/AquilineTwo.ttf") format("truetype");
+  src: url("../fonts/AquilineTwo-even.ttf") format("truetype");
   font-display: swap;
-  /* the font reserves ~2em above its letters; even it out so lines sit centred */
   ascent-override: 100%;
   descent-override: 34%;
   line-gap-override: 0%;
@@ -70,6 +72,9 @@ button { font: inherit; color: inherit; }
 .desk {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   padding: clamp(18px, 4vw, 48px) clamp(12px, 4vw, 56px) 32px;
   background-color: #3a1c0c;
   isolation: isolate;
@@ -113,6 +118,7 @@ button { font: inherit; color: inherit; }
 
 .letters {
   position: relative;
+  width: 100%;
   max-width: 1240px;
   margin: 0 auto;
   min-height: 200px;
@@ -620,8 +626,10 @@ button { font: inherit; color: inherit; }
 /* ---------------- Desk footer: hint + chest ---------------- */
 
 .desk-foot {
+  width: 100%;
   max-width: 1240px;
-  margin: 24px auto 0;
+  margin: auto auto 0; /* at the bottom of the screen, even with few letters */
+  padding-top: 24px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: end;
