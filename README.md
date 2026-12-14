@@ -57,15 +57,6 @@ Browsers won't let the page read the letter files when you open `index.html` dir
 ruby -run -e httpd . -p 8642
 ```
 
-Then visit http://localhost:8642. (Any static server works, e.g. `python3 -m http.server` or `npx serve`.)
-
-## Putting it online
-
-Upload the whole folder to any static host. Two free options:
-
-- **GitHub Pages:** push the folder to a repository, then turn on Pages under Settings → Pages.
-- **Netlify:** drag the folder onto https://app.netlify.com/drop.
-
 ## Files
 
 ```
