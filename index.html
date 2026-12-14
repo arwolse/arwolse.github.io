@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mielan's Newsletter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Ink filters: roughen pen strokes so their edges bleed like ink on paper -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="ink-bleed" x="-5%" y="-60%" width="110%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ink-bleed-fine" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="9" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <main class="desk" id="desk">
+    <header class="masthead">
+      <h1 class="site-title" id="site-title"></h1>
+      <p class="site-sub" id="site-sub"></p>
+    </header>
+
+    <section class="letters" id="letters" aria-label="Letters on the desk">
+      <p class="desk-msg" id="desk-msg">Gathering the letters…</p>
+    </section>
+
+    <footer class="desk-foot">
+
+      <div class="desk-middle">
+        <p class="desk-hint" id="desk-help"><span class="hint-pointer">Drag letters to rearrange them, or drop one in the chest to put it away.</span><span class="hint-touch">Press and hold a letter to move it, or drop one in the chest to put it away.</span><span class="sr-only"> With the keyboard: press Enter to open a letter, use the arrow keys to move it, or press Delete to put it in the chest.</span></p>
+        <button class="tidy" id="tidy" type="button" hidden>Tidy the desk</button>
+      </div>
+
+      <button class="chest" id="chest" type="button">
+        <svg viewBox="0 0 240 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ch-wood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a06a38"/><stop offset=".5" stop-color="#83532a"/><stop offset="1" stop-color="#5f3818"/>
+            </linearGradient>
+            <linearGradient id="ch-wood-lid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b47a43"/><stop offset=".55" stop-color="#8d5a2d"/><stop offset="1" stop-color="#6a401d"/>
+            </linearGradient>
+            <linearGradient id="ch-brass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fde3bd"/><stop offset=".4" stop-color="#eebb85"/><stop offset="1" stop-color="#c98b4f"/>
+            </linearGradient>
+            <linearGradient id="ch-brass-side" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f6cf9e"/><stop offset=".5" stop-color="#fbe0bb"/><stop offset="1" stop-color="#d79a5e"/>
+            </linearGradient>
+            <radialGradient id="ch-rivet" cx="35%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#fff2dc"/><stop offset="1" stop-color="#c98b4f"/>
+            </radialGradient>
+            <linearGradient id="ch-inside" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a3518"/><stop offset="1" stop-color="#2a1608"/>
+            </linearGradient>
+            <linearGradient id="ch-hole" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#140a03"/><stop offset="1" stop-color="#3a2210"/>
+            </linearGradient>
+            <path id="ch-corner" d="M20 92 H68 C60 96 57 106 47 109 C44 119 37 121 34 132 L20 132 Z" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".8"/>
+          </defs>
+        
+          <ellipse cx="120" cy="191" rx="108" ry="8" fill="#000" opacity=".5"/>
+        
+          <!-- open lid (shown while open) -->
+          <g class="lid-open">
+            <path d="M24 34 H216 L208 81 H32 Z" fill="url(#ch-inside)"/>
+            <path d="M40 46 H200 M37 62 H203" stroke="#1d0e04" stroke-opacity=".5" stroke-width="1.2"/>
+            <path d="M24 34 L32 81 M216 34 L208 81" stroke="url(#ch-brass-side)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M22 38 V24 Q22 8 48 6 H192 Q218 8 218 24 V38 Z" fill="url(#ch-wood-lid)"/>
+            <path d="M30 18 C80 14 160 15 210 18" stroke="#3e2410" stroke-opacity=".25" stroke-width=".8" fill="none"/>
+            <rect x="21" y="30" width="198" height="9" rx="2" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".6"/>
+            <path d="M22 30 V24 Q22 8 48 6 H60 C54 12 48 14 44 20 C36 22 33 26 32 30 Z" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".6"/>
+            <path d="M218 30 V24 Q218 8 192 6 H180 C186 12 192 14 196 20 C204 22 207 26 208 30 Z" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".6"/>
+            <path d="M113 6 H127 V50 A7 7 0 0 1 113 50 Z" fill="url(#ch-brass-side)" stroke="#b0703a" stroke-width=".6"/>
+            <ellipse cx="120" cy="47" rx="2.6" ry="4.5" fill="#3a2210"/>
+            <circle cx="40" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="64" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="88" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="152" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="176" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="200" cy="34.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="12" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="24" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/>
+            <path d="M20 92 L32 80 H208 L220 92 Z" fill="url(#ch-hole)"/>
+            <path d="M32 80 H208" stroke="#d79a5e" stroke-width="1.4"/>
+          </g>
+        
+          <!-- body -->
+          <rect x="20" y="92" width="200" height="96" fill="url(#ch-wood)"/>
+          <path d="M32 112 C80 113.8 120 110.2 160 112.9 S200 111.1 208 112" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/><path d="M32 119 C80 116.6 120 121.4 160 117.8 S200 120.2 208 119" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/><path d="M32 137 C80 139.2 120 134.8 160 138.1 S200 135.9 208 137" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/><path d="M32 144 C80 142.4 120 145.6 160 143.2 S200 144.8 208 144" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/><path d="M32 161 C80 163.6 120 158.4 160 162.3 S200 159.7 208 161" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/><path d="M32 168 C80 166 120 170 160 167 S200 169 208 168" stroke="#3e2410" stroke-opacity=".28" stroke-width=".8" fill="none"/>
+          <path d="M32 128 H208 M32 154 H208" stroke="#3a200c" stroke-width="1.6"/>
+          <path d="M32 129.6 H208 M32 155.6 H208" stroke="#c48a52" stroke-opacity=".35" stroke-width="1"/>
+          <path fill-rule="evenodd" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".8"
+            d="M20 92 H220 V188 H20 Z M32 104 V176 H208 V104 Z"/>
+          <use href="#ch-corner"/>
+          <use href="#ch-corner" transform="translate(240 0) scale(-1 1)"/>
+          <use href="#ch-corner" transform="translate(0 280) scale(1 -1)"/>
+          <use href="#ch-corner" transform="translate(240 280) scale(-1 -1)"/>
+          <circle cx="76" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="87" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="98" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="142" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="153" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="164" cy="98" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="76" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="87" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="98" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="109" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="131" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="142" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="153" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="164" cy="182" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="26" cy="140" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="214" cy="140" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="26" cy="99" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="38" cy="99" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="26" cy="111" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="202" cy="99" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="214" cy="99" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="214" cy="111" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="26" cy="181" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="38" cy="181" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="26" cy="169" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="202" cy="181" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="214" cy="181" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="214" cy="169" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/>
+        
+          <!-- closed lid -->
+          <g class="lid-closed">
+            <path d="M18 95 V62 Q18 35 46 32 H194 Q222 35 222 62 V95 Z" fill="url(#ch-wood-lid)"/>
+            <path d="M30 50 C80 46 160 47 210 50 M26 68 C80 64 160 66 214 68" stroke="#3e2410" stroke-opacity=".25" stroke-width=".8" fill="none"/>
+            <path d="M40 40 Q120 30 200 40" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <rect x="17" y="82" width="206" height="13" rx="2" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".7"/>
+            <path d="M18 82 V60 Q18 35 46 32 H60 C55 40 47 43 43 51 C35 55 32 62 31 70 V82 Z" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".7"/>
+            <path d="M222 82 V60 Q222 35 194 32 H180 C185 40 193 43 197 51 C205 55 208 62 209 70 V82 Z" fill="url(#ch-brass)" stroke="#b0703a" stroke-width=".7"/>
+            <path d="M112 32 H128 V112 A8 8 0 0 1 112 112 Z" fill="url(#ch-brass-side)" stroke="#b0703a" stroke-width=".7"/>
+            <circle cx="36" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="56" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="76" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="96" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="144" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="164" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="184" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="204" cy="88.5" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="40" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="56" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="120" cy="72" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="25" cy="74" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/><circle cx="215" cy="74" r="1.9" fill="url(#ch-rivet)" stroke="#9c5e2a" stroke-width=".5"/>
+            <path d="M18 95 H222" stroke="#5a3214" stroke-width="1.2"/>
+          </g>
+        
+          <!-- padlock -->
+          <path d="M113.5 116 V110 A6.5 6.5 0 0 1 126.5 110 V116" fill="none" stroke="url(#ch-brass-side)" stroke-width="3.2"/>
+          <path d="M110 115 H130 V128 A10 10 0 0 1 110 128 Z" fill="url(#ch-brass)" stroke="#a8682f" stroke-width=".8"/>
+          <circle cx="120" cy="123" r="2.2" fill="#3a2210"/>
+          <path d="M119 124 H121 L121.6 130 H118.4 Z" fill="#3a2210"/>
+        </svg>
+        <span class="chest-label" id="chest-label">The Chest</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- An opened letter -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="backdrop" id="backdrop"></div>
+    <div class="toolbar" id="toolbar">
+      <button type="button" class="tool" id="hand-toggle" aria-pressed="false" title="Switch between script and plain text">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2c-6 1-11 6-13 12l-2 6 1 1 2-3c5-1 9-5 11-9-2 1-4 1-5 1 2-1 4-3 5-5-1 0-2 0-3 1 2-1 3-3 4-4z" fill="currentColor"/></svg>
+        <span id="hand-label">Plain text</span>
+      </button>
+      <button type="button" class="tool" id="close-letter" title="Fold the letter and return it (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Fold &amp; return</span>
+      </button>
+    </div>
+    <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Letter"></div>
+  </div>
+
+  <!-- The chest of older letters -->
+  <div class="archive" id="archive" hidden>
+    <div class="backdrop" data-close></div>
+    <section class="ledger" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
+      <button type="button" class="ledger-close" data-close aria-label="Close the chest">×</button>
+      <h2 id="ledger-title">Past Letters</h2>
+      <p class="ledger-sub">Rereading already? Did you miss me? hehe</p>
+      <div id="ledger-list"></div>
+    </section>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
