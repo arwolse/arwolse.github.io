@@ -590,6 +590,9 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
   }
 
   async function putInChest(l, viaKeyboard = false) {
+    // on phones the hint under the chest goes away for good once a letter has been put in
+    store.set("letters-hint-done", true);
+    document.body.classList.add("hint-done");
     const el = deskEls.get(l.slug);
     if (!el) return;
     const chest = $("#chest");
@@ -656,7 +659,7 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
       : "The Chest";
     const list = $("#ledger-list");
     if (!CHEST.length) {
-      list.innerHTML = `<p class="ledger-empty">You emptied the chest! Drag a letter into the chest to keep them safe.</p>`;
+      list.innerHTML = `<p class="ledger-empty">Drag a letter into the chest to keep them safe.</p>`;
       return;
     }
     let html = "", year = null;
@@ -983,6 +986,7 @@ const TOUCH = window.matchMedia("(hover: none)").matches;
     $("#backdrop").addEventListener("click", requestClose);
     $("#chest").addEventListener("click", openArchive);
     $("#tidy").addEventListener("click", tidyDesk);
+    if (store.get("letters-hint-done", false)) document.body.classList.add("hint-done");
     for (const el of document.querySelectorAll("#archive [data-close]")) el.addEventListener("click", () => closeArchive());
     $("#ledger-list").addEventListener("click", (e) => {
       const out = e.target.closest(".ledger-out");
